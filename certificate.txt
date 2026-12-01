@@ -1,0 +1,4 @@
+q=3: 103 profiles, 3811 profile/block-count pairs, 0 capacity rejections, 95 exact allocations, 0 overlap refinements, 9 singleton refinements, minimum numeric margin 13
+q=4: 6093 profiles, 225353 profile/block-count pairs, 145 capacity rejections, 1100 exact allocations, 3 overlap refinements, 11 singleton refinements, minimum numeric margin 1
+q=5: 22952 profiles, 619676 profile/block-count pairs, 0 capacity rejections, 0 exact allocations, 0 overlap refinements, 0 singleton refinements, minimum numeric margin 525
+PASS: all eleven-point cases with 25 through 61 blocks

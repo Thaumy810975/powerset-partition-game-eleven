@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{An exact certificate for the eleven-point\\powerset partition game}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Wiesner's powerset partition conjecture holds on every
+ground set of size at most eleven. The new cases have exactly
+eleven points and 25 through 61 blocks. The certificate
+enumerates 29,148 profiles of minimum terminal covers.
+Counting subsets at bounded distance from a block union
+limits the possible witness savings in each profile.
+\end{abstract}
+
+\section{Rules and witness bounds}
+
+Partition the nonempty subsets of an \(n\)-point set \(V\)
+into \(m\) nonempty blocks. The first point is arbitrary.
+A block is active if at least one of its members meets the
+chosen set. A legal next point comes from a nonempty member
+of an active block that avoids the chosen set.
+Wiesner asks for a terminal play with at least
+\(\lceil m/2\rceil\) active blocks \cite{question}.
+Activity persists, and a prefix extends to a terminal play
+because each move adds a different point.
+
+\begin{theorem}
+For every \(1\le n\le11\) and every partition, some terminal
+play attains at least \(\lceil m/2\rceil\) active blocks.
+\end{theorem}
+
+Previous results handle \(n\le10\), all \(m\le24\), and
+\(m\ge62\) at \(n=11\) \cite{ten,terminal,density}.
+Assume \(n=11\), \(25\le m\le61\), and suppose the
+partition is a counterexample. Put \(t=\lceil m/2\rceil-1\).
+For every member \(S\), let \(U(S)\) be its block union and
+let \(W=\sum_{S\ne\varnothing}|U(S)\setminus S|\).
+
+If a legal prefix of length \(k\) does not exist, then
+\[
+   W\le 11\sum_{i=0}^{k-3}\binom{10}{i}.                    \tag{1}
+\]
+For a first point \(x\), count witnesses
+\(\mathcal D_x=\{S:x\in U(S)\setminus S\}\).
+All these members belong to blocks active from the first
+move. If they shatter a set of \(k-2\) points, choose those
+points using singleton traces, then make one more move
+with a nonempty witness of empty trace. This gives a
+\(k\)-point prefix. Sauer--Shelah bounds \(|\mathcal D_x|\)
+by the binomial sum in (1), and \(W=\sum_x|\mathcal D_x|\)
+counts the same witness pairs \cite{density}.
+The respective values of (1) for \(k=7,8\) are \(4246,7018\).
+
+After seven selections the remaining four points have
+15 nonempty subsets. Every inactive block contains at
+least one of them, and its member is distinct from all
+members of other blocks. Thus for \(m\ge30\) seven
+selections suffice. For \(25\le m\le29\), eight selections
+leave at most seven inactive blocks, which also suffices.
+A counterexample must therefore have \(W\le4246\)
+for \(m\ge30\) and \(W\le7018\) for \(25\le m\le29\).
+
+\section{The allowed signatures}
+
+Reachable terminal sets cover \(V\), since every point can
+be chosen first. Take the fewest covering terminal sets
+\(J_1,\ldots,J_q\). One or two such sets cannot cover \(V\)
+in a counterexample because their combined score would
+be at least \(m>2t\). Each \(J_i\) has a private point,
+which no other \(J_j\) contains, by minimality of the cover.
+Write \(\tau(x)=\{i:x\in J_i\}\) and
+\(\sigma(S)=\bigcup_{x\in S}\tau(x)\).
+All members of a block have the same signature. Otherwise
+one terminal would both activate the block and leave an
+unchosen witness in it, contradicting termination.
+Each nonempty \(I\subseteq[q]\) occurs as a signature
+by taking one private point for each label in \(I\).
+Thus \(2^q-1\le m\le61\), so \(q\in\{3,4,5\}\).
+
+For \(q=3\), each private type occurs at least twice. Let
+\(a_i,b_{ij},c\) be the respective block counts of signatures
+\(\{i\},\{i,j\},[3]\). The terminal scores at \(J_j,J_k\)
+for distinct \(i,j,k\) sum to \(m-a_i+b_{jk}+c\).
+Since this is at most \(2t\), there are at least
+\(m-2t+b_{jk}+c\ge3\) blocks of signature \(\{i\}\).
+Their members are nonempty subsets of private points
+of type \(\{i\}\). One private point could supply at most
+one such member.
+
+For each nonempty signature \(I\), let
+\(V_I=\{x:\tau(x)\subseteq I\}\), and let \(C_I\) count
+the members of signature \(I\). Every such member lies
+in \(V_I\). Since \(V_I\) itself has signature \(I\),
+its block has union \(V_I\). Write \(e_I\) for the number of
+additional blocks of that signature. Their constraints are
+\[
+ \sum_I e_I=E=m-(2^q-1),\quad
+ \sum_{I\ni i}e_I\le t-2^{q-1},\quad 0\le e_I\le C_I-1.      \tag{2}
+\]
+The middle constraint applies to each \(i\) because
+\(2^{q-1}\) baseline signatures contain label \(i\).
+The last holds because block members are distinct.
+Summing the middle inequalities and subtracting \(E\) gives
+\[
+ \sum_I (|I|-1)e_I\le D=qt-m-(q-2)2^{q-1}-1.               \tag{3}
+\]
+
+\section{Bounding savings in witnesses}
+
+Let \(W_{0,I}=\sum_{\sigma(S)=I}(|V_I|-|S|)\), and let
+\(W_0=\sum_I W_{0,I}\). This is the value of \(W\) obtained
+if each member uses \(V_I\) as its union.
+For \(U\subseteq V_I\), let \(C(U,I)\) count the subsets
+of \(U\) with signature \(I\). One additional block with
+union \(U\) saves at most \((|V_I|-|U|)C(U,I)\).
+Write \(s_I\) for its maximum over \(U\) with signature \(I\).
+Inclusion--exclusion gives
+\[
+ C(U,I)=\sum_{K\subseteq I}(-1)^{|I|-|K|}2^{|U\cap V_K|}.
+                                                               \tag{4}
+\]
+A subset of \(U\) has signature contained in \(K\) exactly
+when it is a subset of \(U\cap V_K\), which explains (4).
+
+To bound savings from many blocks at once, put
+\[
+ B_I(d)=|\{S:\sigma(S)=I,\ |V_I\setminus S|\le d\}|.
+\]
+If \(U\) is the union of a block of signature \(I\), then
+the family of its members with \(|U\setminus S|\le d\)
+injects into the family counted by \(B_I(d)\) under
+\(S\mapsto S\cup(V_I\setminus U)\).
+The map preserves the distance and signature. It is injective
+because intersecting the image with \(U\) recovers \(S\).
+Therefore at most \((e+1)B_I(d)\) members can have
+distance at most \(d\) when there are \(e\) extra blocks.
+Summing the number with distance greater than each
+\(d=0,\ldots,10\) bounds the distance sum below. Thus the
+total possible saving for this signature is at most
+\[
+ G_I(e)=\min\left\{e s_I,\ 
+ W_{0,I}-\sum_{d=0}^{10}\max(0,C_I-(e+1)B_I(d))\right\}.      \tag{5}
+\]
+At \(e=0\) both bounds give zero saving, since \(V_I\)
+is the only union in use.
+
+Fix an integer \(\rho\ge0\). For each signature list the
+increments \(G_I(j)-G_I(j-1)-\rho(|I|-1)\) for
+\(1\le j\le\min(C_I-1,30-2^{q-1})\). This covers every
+possible \(e_I\) because \(t\le30\).
+Choosing \(e_I\) amounts to choosing the first \(e_I\)
+increments of that signature. Their total is at most
+the sum \(S_E\) of the \(E\) largest entries in the merged
+list, even when some entries are negative. Equation (3)
+then gives the upper bound \(S_E+\rho D\) on savings.
+The verifier takes the smallest such bound for a fixed
+list of 13 nonnegative prices. Fewer than \(E\) entries,
+or \(D<0\), means that (2) is infeasible.
+
+If this does not contradict (1), the verifier enumerates
+all allocations \(e_I\) under (2), using (5).
+At each signature it tries the values from zero to the
+minimum of its own cap, the remaining total, and the
+remaining caps at labels in \(I\). It updates the bounds
+and recurses. Thus it either rejects the profile as
+infeasible or computes the maximum of the relaxed savings
+over all allowed allocations. A preliminary capacity test
+may reject the profile if all available slots together
+are fewer than \(E\), or if the cap at a label plus all
+slots outside it are fewer than \(E\).
+
+For a further bound on two extra blocks of the same
+signature, let their candidate unions be \(U_1,U_2\), with
+deficiencies \(d_i=|V_I|-|U_i|\). Their saving is at most
+\[
+ d_1 C(U_1,I)+d_2 C(U_2,I)
+       -\min(d_1,d_2)C(U_1\cap U_2,I).                       \tag{6}
+\]
+Each member can be assigned to at most one block, so an
+overlap contributes at most the greater of the two
+deficiencies. If the unions coincide or one equals
+\(V_I\), the upper bound \(s_I\) suffices.
+Let \(P_I\) be the maximum of \(s_I\) and (6) for distinct
+proper unions. Grouping the \(e\) extra blocks into pairs
+and possibly one single block gives the additional bound
+\(\lfloor e/2\rfloor P_I+(e\bmod2)s_I\).
+The verifier takes its minimum with (5) before repeating
+the allocation check where necessary.
+
+\section{The 29-block boundary and verification}
+
+For \(m=29\), whenever the numeric checks leave a profile
+with \(4246<W\le7018\), (1) forces a seven-point prefix.
+At most 14 blocks are active there, so at least 15 are
+inactive. The four remaining points form a set \(R\)
+with exactly 15 nonempty subsets. Every inactive block
+contains only subsets of \(R\). Since all 15 inactive
+blocks need at least one distinct member, each nonempty
+subset of \(R\) must form its own singleton block.
+For each possible \(R\) the program includes these
+forced blocks in (2). A singleton \(\{S\}\) uses an extra
+slot of its signature unless \(S=V_{\sigma(S)}\), in
+which case it is the baseline block. After subtracting the
+forced extras, the verifier checks feasibility of (2).
+No possible \(R\) survives in any such profile.
+
+For completeness, the profiles are enumerated as multisets
+of 11 nonempty point types. Insert the compulsory singleton
+types first, then enumerate all sorted lists of the
+remaining types. The compulsory part is invariant under
+relabeling. Keep a list only when it is the lexicographically
+first in its orbit under the \(q!\) label permutations.
+Burnside's lemma independently checks the orbit count:
+for a permutation, a cycle of length \(j\) on nonempty types
+contributes the factor \(1+X^j+X^{2j}+\cdots\) to its fixed
+multiset generating function. The coefficient for the
+number of free points counts the fixed lists. Averaging
+over permutations gives the stated orbit count.
+
+The results are as follows. A profile that survives long
+enough to require the overlap or singleton check is counted
+once for the corresponding block count.
+\begin{center}
+\begin{tabular}{r|r|r|r|r}
+\(q\)&profiles&profile/count pairs&overlap checks&singleton checks\\\hline
+3&103&3811&0&9\\
+4&6093&225353&3&11\\
+5&22952&619676&0&0
+\end{tabular}
+\end{center}
+All pairs are excluded by (1)--(6) or by feasibility.
+In a second run, the same program counts (4) by enumerating
+subsets directly for the single-block savings.
+Both outputs match the included certificate. The numeric
+checks cover every admissible profile, so they prove the
+remaining eleven-point cases.
+
+\section*{AI assistance}
+Zhang Weizhi (Capital Medical University) directed the
+research. OpenAI Codex developed the bounds, wrote and
+ran the checker, and drafted the paper. The verification
+uses only exact integer arithmetic. Independent human
+review has not been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{question} F. Wiesner, Improved conjecture about partitions of the
+powerset without the empty set, MathOverflow 455120 (2023).
+\href{https://mathoverflow.net/questions/455120}{Original question}.
+\bibitem{ten} Zhang Weizhi, An exact certificate for ten-point powerset
+partition games (2026).
+\href{https://github.com/Thaumy810975/powerset-partition-game-ten}{Repository}.
+\bibitem{terminal} Zhang Weizhi, Terminal covers in the powerset partition
+game (2026).
+\href{https://github.com/Thaumy810975/powerset-partition-terminal-covers}{Repository}.
+\bibitem{density} Zhang Weizhi, A density bound for the powerset partition
+game (2026).
+\href{https://github.com/Thaumy810975/powerset-partition-game-density}{Repository}.
+\end{thebibliography}
+\end{document}
